@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-104339-F1D1-CumulantRenyiQuantumDataProcessingAboveOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For order $\\alpha>1$, Meunson and Deesuwan define the cumulant-based quantum relative Rényi functional by\n\n$$\nS_\\alpha^Q(\\rho\\Vert\\sigma)=\\frac{1}{\\alpha-1}\n  \\ln\\operatorname{Tr}\\!\\left[\\rho\\,\\exp\\!\\big((\\alpha-1)(\\ln\\rho-\\ln\\sigma)\\big)\\right].\n$$\n\nDoes there exist a real order $\\alpha>1$ at which, in every finite dimension and for every admissible pair of density operators and every completely positive trace-preserving map $\\mathcal N$, the following inequality holds?\n\n$$\nS_\\alpha^Q(\\mathcal N(\\rho)\\Vert\\mathcal N(\\sigma))\n  \\le S_\\alpha^Q(\\rho\\Vert\\sigma).\n$$",
+          "title": "Quantum data-processing inequality for the cumulant-based quantum relative Rényi functional above order one",
+          "value": "The question determines whether the cumulant construction gives a Rényi-type divergence that contracts under all quantum channels at any order above one."
+        },
+        "zh": {
+          "statement": "对阶数 $\\alpha>1$，Meunson 和 Deesuwan 定义累积量型量子相对 Rényi 泛函\n\n$$\nS_\\alpha^Q(\\rho\\Vert\\sigma)=\\frac{1}{\\alpha-1}\n  \\ln\\operatorname{Tr}\\!\\left[\\rho\\,\\exp\\!\\big((\\alpha-1)(\\ln\\rho-\\ln\\sigma)\\big)\\right].\n$$\n\n是否存在一个实数阶数 $\\alpha>1$，使得在每个有限维数中，对每一对满足下述条件的密度算符和每个完全正保迹映射 $\\mathcal N$，都成立\n\n$$\nS_\\alpha^Q(\\mathcal N(\\rho)\\Vert\\mathcal N(\\sigma))\n  \\le S_\\alpha^Q(\\rho\\Vert\\sigma).\n$$",
+          "title": "阶数大于一的累积量型量子相对 Rényi 泛函的量子数据处理不等式",
+          "value": "此题检验累积量构造能否在某个大于一的阶数上给出对所有量子信道都单调不增的 Rényi 型散度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Atirat Meunson",
+          "Tanapat Deesuwan"
+        ],
+        "locator": "arXiv:2606.31205v1, abstract and §I (PDF pp. 1–2), §§III–IV, Eq. (28) and Definition 3, Eq. (29) (p. 5), and §§VIII.C–IX (p. 21). PDF 第 1 至 2 页摘要与第 I 节，第 5 页式（28）和定义 3、式（29），以及第 21 页第 VIII.C 至 IX 节。",
+        "path": "README.md",
+        "prior_credit": "Atirat Meunson and Tanapat Deesuwan define the functional and pose the general data-processing question. They report earlier numerical experiments near order one in §VIII.C. The cited TrureTuring declaration gives a formal refutation via faithful qubit states.",
+        "revision": "2ee933ab0e165b6ce048060123c3c04d2494d3b3",
+        "sha256": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd"
+      },
+      "state": "preparing",
+      "target_digest": "c8812faf2eb5389f39b0358eba38c80c13449c1156fdf5198dc260afef00e68d"
+    }
+  }
 }
