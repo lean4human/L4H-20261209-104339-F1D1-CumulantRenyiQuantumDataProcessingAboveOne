@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order one and orders below one are outside the question. The dimension-zero test has no trace-one states.",
+      "clause": "order-and-quantifiers",
+      "conclusion": "At the chosen order the output-to-input inequality must hold uniformly across all the universally quantified tests.",
+      "definitions": "The witness is the Rényi order α. The matrices in dimension d represent operators on a finite-dimensional complex Hilbert space in an orthonormal basis.",
+      "dependencies": "Definition 3 supplies the range α > 1. Equation (28) supplies the common channel inequality at a fixed order.",
+      "hypotheses": "The order satisfies 1 < α, and the body applies to all admissible input states and completely positive trace-preserving endomorphisms in each dimension.",
+      "nonvacuity": "The order interval contains two, and the one-dimensional state 1 with the identity channel supplies an admissible test at every order in the interval.",
+      "quantifiers": "The outer existential chooses a single real order before the universal quantification over dimensions, state pairs and channels.",
+      "scope_and_credit": "Meunson and Deesuwan pose the general question in the abstract and §I. TrureTuring issue #13439 records the explicit existence-of-an-order reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient density matrices are admitted whenever the support constraints hold, and trace one excludes the zero operator.",
+      "clause": "density-operators",
+      "conclusion": "The inequality ranges over genuine density operators on both sides after identifying each Hilbert space with its coordinate space.",
+      "definitions": "The matrix predicate combines positive semidefiniteness with complex trace equal to one, the coordinate form of Eq. (4).",
+      "dependencies": "Mathlib matrix order supplies positive semidefiniteness, and matrix trace is invariant under orthonormal change of basis.",
+      "hypotheses": "The target checks both input density assumptions. Complete positivity and trace preservation give the corresponding output assumptions.",
+      "nonvacuity": "The normalized identity I/d is a density matrix in every positive dimension. A rank-one orthogonal projection is another example.",
+      "quantifiers": "Both matrices range over all complex square matrices in the same arbitrary finite dimension, with the density predicate on each.",
+      "scope_and_credit": "The density domain comes from §II, Eqs. (2) and (4), and is the state space used in Definition 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-dimensional ancilla gives ordinary positivity. An ancillary dimension of zero has only the zero matrix and imposes no extra restriction.",
+      "clause": "channels-and-amplification",
+      "conclusion": "The same channel acts on both input states, and its positive trace-preserving action sends each density operator to a density operator.",
+      "definitions": "On matrix units, amplify sends Eᵢⱼ ⊗ Eₐᵦ to N(Eᵢⱼ) ⊗ Eₐᵦ. The basis reindexing groups system and ancillary indices into each row and column.",
+      "dependencies": "TensorProduct.map, the matrix-unit bases and the stated permutation realize the matrix form of N tensored with the ancillary identity.",
+      "hypotheses": "The first conjunct asserts positivity at each amplification. The second asserts preservation of trace on every input matrix.",
+      "nonvacuity": "The identity channel satisfies both conjuncts. Standard-basis dephasing also satisfies them through its Kraus projections.",
+      "quantifiers": "For each dimension the target ranges over all complex-linear endomorphisms. Complete positivity ranges over all finite ancillary dimensions and all positive inputs.",
+      "scope_and_credit": "The abstract and §III, Eq. (28), refer to arbitrary CPTP maps. The frozen manuscript takes these to be endomorphisms of B(H).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal supports and strict support inclusion are both admitted. A pair failing inclusion belongs to the positive-infinity branch of Definition 3.",
+      "clause": "input-support",
+      "conclusion": "The supportLE orientation is correct. A vector killed by the second state must also be killed by the first state.",
+      "definitions": "For a self-adjoint matrix its support is the orthogonal complement of the kernel. Inclusion of supports reverses the inclusion of kernels.",
+      "dependencies": "The support description used here follows from Eq. (8) and the finite-dimensional spectral theorem for self-adjoint matrices.",
+      "hypotheses": "Given the density hypotheses, the support conditions imply the nonorthogonality condition in the admissible set R because the first support is nonzero.",
+      "nonvacuity": "The inclusion holds for a rank-one projection with second state I/d, and also for every pair of faithful states.",
+      "quantifiers": "The implication is checked on every vector in the common coordinate space for the chosen pair of input density operators.",
+      "scope_and_credit": "The support convention and admissible set come from §II and the setup for §III and Definition 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The implication holds for rank-deficient outputs as well. The second-state bound uses its strictly positive spectrum on its own support.",
+      "clause": "output-support",
+      "conclusion": "By positivity and linearity Nρ ≤ c Nσ. A vector in ker Nσ therefore has zero quadratic form for the positive semidefinite Nρ and belongs to ker Nρ.",
+      "definitions": "The same reverse-kernel relation tests Nρ and Nσ and uses their order as first and second states.",
+      "dependencies": "The argument uses finiteness, positivity on positive semidefinite inputs and the spectral characterization of the kernel.",
+      "hypotheses": "Finite-dimensional support inclusion gives ρ ≤ c σ for some finite positive c by bounding ρ above and using the smallest positive eigenvalue of σ on its support.",
+      "nonvacuity": "The identity map on an admissible pair and the faithful qubit dephasing example both fulfill the output support condition.",
+      "quantifiers": "The output relation applies to every admissible input pair and channel in each finite dimension.",
+      "scope_and_credit": "The README spells out why both sides of the inequality in Eq. (28) are in the finite branch of Definition 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For faithful first states P is the identity. Rank-deficient states use the compressed logarithm difference, and the order condition keeps the scalar denominator positive.",
+      "clause": "functional-calculus",
+      "conclusion": "The ambient exponential restricts to the prescribed exponential on supp A and acts as identity on its complement. Multiplication by A kills the complement, giving the trace in Eqs. (33)–(35).",
+      "definitions": "A Hermitian idempotent with the same kernel as A projects onto supp A. The sandwich P(log A − log B)P represents the compressed logarithm difference.",
+      "dependencies": "Mathlib provides spectral CFC.log on the finite self-adjoint spectrum and the normed-algebra matrix exponential. The support projector conditions identify the relevant block.",
+      "hypotheses": "Each matrix logarithm need only agree with the spectral logarithm on the positive spectrum of its state. The kernel component contributes zero after compression because supp A is contained in supp B.",
+      "nonvacuity": "The trace is real and strictly positive by Eq. (35), since the first density operator has nonzero support and positive eigenvalues on it. Taking its real part preserves its value.",
+      "quantifiers": "Each input and output first state supplies its own support projector. Quantifying over projectors with the stated properties singles out the unique orthogonal projector for each state.",
+      "scope_and_credit": "The functional is Definition 3, Eq. (29). Its supporting finite-dimensional calculus is described in §IV, Eqs. (33)–(35).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The non-strict comparison allows equality under the identity channel and implements the paper's monotonicity convention.",
+      "clause": "inequality-and-direction",
+      "conclusion": "The registered direction is output ≤ input, as in Eq. (28). A strict output increase at each admissible order contradicts the outer existential.",
+      "definitions": "The left value uses the image pair and its first-state support. The right value uses the input pair and its first-state support.",
+      "dependencies": "Equation (28) gives the inequality direction, and Eq. (29) and §IV supply the values computed on the two sides.",
+      "hypotheses": "Both comparisons are real-valued by support inclusion. In the extension outside the support domain the input value is positive infinity and provides an automatic upper bound.",
+      "nonvacuity": "Faithful qubit states and faithful dephased outputs satisfy the support and density hypotheses and provide tests at every candidate order.",
+      "quantifiers": "The comparison must hold for every admissible test after fixing the same order for the output and input functional.",
+      "scope_and_credit": "The paper leaves arbitrary-channel data processing open in the abstract, §I and the conclusion. TrureTuring separately supplies the faithful-state dephasing refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b18e8d53c6eb418d8390da8afc7f0138ac6ceb7fc229ab13e86decae11447e0",
+  "repository": "lean4human/L4H-20261209-104339-F1D1-CumulantRenyiQuantumDataProcessingAboveOne",
+  "reviewer_operation": "site-review-Qa-ZHYu1ROKcYHpcQxnLRzOaFdwV0_tKKNCB_wS_2vU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "All mathematical clauses of the frozen original statement and definitions are covered. The quantification matches the existence-of-an-order reading of the broad open question, and every test uses the same order, same channel and corresponding support projectors. Support inclusion for trace-one states implies nonorthogonality and is preserved by positive maps in finite dimension. The extended-value branch outside the input support domain supplies an automatic upper bound, so the real-valued target covers every substantive comparison. The note’s §IX reference lands at the correct printed page 21, where the source labels the conclusion without a number.",
+  "source_digest": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd",
+  "target_id": "proposition"
+}

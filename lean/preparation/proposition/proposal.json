@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real order $\\alpha>1$ at which, in every finite dimension and for every admissible pair of density operators and every completely positive trace-preserving map $\\mathcal N$, the following inequality holds?",
+      "id": "order-and-quantifiers",
+      "lean_fragment": "  ∃ α : ℝ, 1 < α ∧\n    ∀ (d : ℕ) (ρ σ : CuQuantumRenyi.Mat d) (N : CuQuantumRenyi.Channel d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work on a finite-dimensional complex Hilbert space $H$. The operators $\\rho,\\sigma$ are positive semidefinite and have trace one",
+      "id": "density-operators",
+      "lean_fragment": "def CuQuantumRenyi.isDensity {d : ℕ} (A : CuQuantumRenyi.Mat d) : Prop :=\n  A.PosSemidef ∧ Matrix.trace A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The map $\\mathcal N\\colon B(H)\\to B(H)$ is complex-linear, completely positive and trace-preserving.",
+      "id": "channels-and-amplification",
+      "lean_fragment": "def CuQuantumRenyi.isCPTP {d : ℕ} (N : CuQuantumRenyi.Channel d) : Prop :=\n  (∀ (k : ℕ) (X : Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ),\n    X.PosSemidef → (CuQuantumRenyi.amplify N k X).PosSemidef) ∧\n  ∀ A, Matrix.trace (N A) = Matrix.trace A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $\\operatorname{supp}\\rho\\subseteq\\operatorname{supp}\\sigma$.",
+      "id": "input-support",
+      "lean_fragment": "def CuQuantumRenyi.supportLE {d : ℕ} (A B : CuQuantumRenyi.Mat d) : Prop :=\n  ∀ x : Fin d → ℂ, B *ᵥ x = 0 → A *ᵥ x = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The output pair satisfies the same support inclusion, as follows from positivity in finite dimension.",
+      "id": "output-support",
+      "lean_fragment": "      CuQuantumRenyi.supportLE (N ρ) (N σ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a singular first state, take the logarithm difference on its support by compressing the spectral logarithms to that support, and take the exponential there. This applies to each pair separately.",
+      "id": "functional-calculus",
+      "lean_fragment": "noncomputable def CuQuantumRenyi.value {d : ℕ} (α : ℝ) (A B P : CuQuantumRenyi.Mat d) : ℝ :=\n  1 / (α - 1) * Real.log (Matrix.trace\n    (A * NormedSpace.exp ((α - 1) • (P * (CFC.log A - CFC.log B) * P)))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S_\\alpha^Q(\\mathcal N(\\rho)\\Vert\\mathcal N(\\sigma))\n  \\le S_\\alpha^Q(\\rho\\Vert\\sigma).",
+      "id": "inequality-and-direction",
+      "lean_fragment": "      CuQuantumRenyi.isSupportProjection ρ P →\n      CuQuantumRenyi.isSupportProjection (N ρ) Pout →\n      CuQuantumRenyi.value α (N ρ) (N σ) Pout ≤ CuQuantumRenyi.value α ρ σ P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ee933ab0e165b6ce048060123c3c04d2494d3b3",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the existence-of-an-order formulation on all admissible finite-dimensional density pairs and CPTP endomorphisms, with the functional evaluated on each first-state support.",
+      "credit": "Atirat Meunson and Tanapat Deesuwan define the functional and pose the data-processing question in arXiv:2606.31205v1. TrureTuring issue #13439 fixes the order quantifier, and the subsequent Lean result refutes it by dephasing faithful qubit states.",
+      "motivation": "Data processing determines whether the cumulant-based construction gives a Rényi-type quantity that contracts under all quantum channels at some order above one.",
+      "statement": "For order $\\alpha>1$, Meunson and Deesuwan define the cumulant-based quantum relative Rényi functional by\n\n$$\nS_\\alpha^Q(\\rho\\Vert\\sigma)=\\frac{1}{\\alpha-1}\n  \\ln\\operatorname{Tr}\\!\\left[\\rho\\,\\exp\\!\\big((\\alpha-1)(\\ln\\rho-\\ln\\sigma)\\big)\\right].\n$$\n\nDoes there exist a real order $\\alpha>1$ at which, in every finite dimension and for every admissible pair of density operators and every completely positive trace-preserving map $\\mathcal N$, the following inequality holds?\n\n$$\nS_\\alpha^Q(\\mathcal N(\\rho)\\Vert\\mathcal N(\\sigma))\n  \\le S_\\alpha^Q(\\rho\\Vert\\sigma).\n$$",
+      "title": "Quantum data-processing inequality for the cumulant-based quantum relative Rényi functional above order one"
+    },
+    "zh": {
+      "contribution": "冻结目标询问是否存在一个对所有有限维适用态对和完全正保迹自映射均成立的阶数，输入与输出各自按第一态的支撑计算。",
+      "credit": "Atirat Meunson 和 Tanapat Deesuwan 定义泛函并在 arXiv:2606.31205v1 提出开放问题。TrureTuring 的 issue #13439 明确阶数量词，随后的 Lean 定理用正定量子比特态和退相干信道给出否证。",
+      "motivation": "量子数据处理不等式决定累积量构造能否在某个大于一的阶数上给出对所有量子信道都单调不增的 Rényi 型泛函。",
+      "statement": "对阶数 $\\alpha>1$，Meunson 和 Deesuwan 定义累积量型量子相对 Rényi 泛函\n\n$$\nS_\\alpha^Q(\\rho\\Vert\\sigma)=\\frac{1}{\\alpha-1}\n  \\ln\\operatorname{Tr}\\!\\left[\\rho\\,\\exp\\!\\big((\\alpha-1)(\\ln\\rho-\\ln\\sigma)\\big)\\right].\n$$\n\n是否存在一个实数阶数 $\\alpha>1$，使得在每个有限维数中，对每一对满足下述条件的密度算符和每个完全正保迹映射 $\\mathcal N$，都成立\n\n$$\nS_\\alpha^Q(\\mathcal N(\\rho)\\Vert\\mathcal N(\\sigma))\n  \\le S_\\alpha^Q(\\rho\\Vert\\sigma).\n$$",
+      "title": "阶数大于一的累积量型量子相对 Rényi 泛函的量子数据处理不等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-104339-F1D1-CumulantRenyiQuantumDataProcessingAboveOne",
+  "review_scope": {
+    "boundary_cases": "Trace one excludes dimension zero. Support inclusion excludes the extended-value input branch, whose comparison with positive infinity is automatic. Rank-deficient first states are included through compression, and the same output support inclusion follows from positivity.",
+    "correspondence": {
+      "conclusion": "There exists one order above one such that the functional of every admissible output pair is at most that of the corresponding input pair.",
+      "correspondence": "Choose an orthonormal basis for the common Hilbert space. Positivity, trace and support are invariant under its coordinate identification, and amplifications act on the product matrix units. The support projector is unique, and compressing the logarithm difference before taking the exponential implements the same trace as Eq. (35), since the density vanishes on the complementary block. These identifications work in both directions.",
+      "definitions": "Density means a positive semidefinite matrix of trace one. Support is the orthogonal complement of the kernel. A CPTP map is a complex-linear matrix endomorphism, positive at every finite identity amplification and preserving trace. The functional uses the compressed matrix log difference and the real log of its weighted exponential trace.",
+      "hypotheses": "The shared real order is greater than one. In any finite dimension the input matrices are density operators with first support contained in the second, and the map is CPTP. The corresponding output inclusion follows from positivity. The projectors are the orthogonal projectors onto the respective first-state supports.",
+      "reviewer": "site-review-Qa-ZHYu1ROKcYHpcQxnLRzOaFdwV0_tKKNCB_wS_2vU",
+      "scope": "The frozen existential formulation follows issue #13439 and uses the paper’s non-regularized order range above one on B(H) endomorphisms. Conjecture 15 concerns the separately regularized order-zero quantity. Section VIII.C also records the prior study’s order interval between zero and one.",
+      "source_statement": "Meunson and Deesuwan, arXiv:2606.31205v1, abstract p. 1, §I p. 2 and the unnumbered conclusion p. 21. Section III Eq. (28) gives the inequality and §IV Definition 3 Eq. (29) gives the functional."
+    },
+    "dependencies": "The source uses §II Eqs. (2), (4), (8), §III Eq. (28), §IV Definition 3 and Eqs. (33)–(35). The Lean target uses Mathlib matrix order, matrix bases and tensor products, continuous functional calculus and the matrix exponential.",
+    "domains": "Finite-dimensional complex Hilbert spaces represented by Fin d matrices, all finite ancillary dimensions, real orders above one, admissible density pairs and same-space CPTP maps.",
+    "nonvacuity": "The identity channel on the one-dimensional density 1 works as an admissible test for each order above one. In dimension two the rank-one projection diag(1,0) paired with I/2 illustrates the allowed singular-input case.",
+    "preparer": "site-publication-2ee933ab0e165b6ce048060123c3c04d2494d3b3",
+    "reviewer": "site-review-Qa-ZHYu1ROKcYHpcQxnLRzOaFdwV0_tKKNCB_wS_2vU",
+    "source_sha256": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd",
+    "target_digest": "c8812faf2eb5389f39b0358eba38c80c13449c1156fdf5198dc260afef00e68d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Atirat Meunson",
+      "Tanapat Deesuwan"
+    ],
+    "locator": "arXiv:2606.31205v1, abstract and §I (PDF pp. 1–2), §§III–IV, Eq. (28) and Definition 3, Eq. (29) (p. 5), and §§VIII.C–IX (p. 21). PDF 第 1 至 2 页摘要与第 I 节，第 5 页式（28）和定义 3、式（29），以及第 21 页第 VIII.C 至 IX 节。",
+    "path": "README.md",
+    "prior_credit": "Atirat Meunson and Tanapat Deesuwan define the functional and pose the general data-processing question. They report earlier numerical experiments near order one in §VIII.C. The cited TrureTuring declaration gives a formal refutation via faithful qubit states.",
+    "revision": "2ee933ab0e165b6ce048060123c3c04d2494d3b3",
+    "sha256": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd"
+  },
+  "source_digest": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd",
+  "sources": {
+    "README.md": {
+      "sha256": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.Normed.Algebra.Exponential\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic\nimport Mathlib.LinearAlgebra.TensorProduct.Matrix\n\nopen scoped ComplexOrder Matrix MatrixOrder Matrix.Norms.L2Operator\n\nabbrev CuQuantumRenyi.Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℂ\n\nabbrev CuQuantumRenyi.Channel (d : ℕ) := CuQuantumRenyi.Mat d →ₗ[ℂ] CuQuantumRenyi.Mat d\n\ndef CuQuantumRenyi.isDensity {d : ℕ} (A : CuQuantumRenyi.Mat d) : Prop :=\n  A.PosSemidef ∧ Matrix.trace A = 1\n\n/-- Tensor the channel with the identity on matrices for an ancillary system. -/\nnoncomputable def CuQuantumRenyi.amplify {d : ℕ} (N : CuQuantumRenyi.Channel d) (k : ℕ) :\n    Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ →ₗ[ℂ]\n      Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ :=\n  let basis := (Matrix.stdBasis ℂ (Fin d) (Fin d)).tensorProduct\n    (Matrix.stdBasis ℂ (Fin k) (Fin k))\n  let coefficients := LinearMap.toMatrix basis basis\n    (TensorProduct.map N (LinearMap.id : CuQuantumRenyi.Channel k))\n  let pairs := Equiv.prodProdProdComm (Fin d) (Fin d) (Fin k) (Fin k)\n  let matrixBasis := Matrix.stdBasis ℂ (Fin d × Fin k) (Fin d × Fin k)\n  Matrix.toLin matrixBasis matrixBasis (Matrix.reindex pairs pairs coefficients)\n\ndef CuQuantumRenyi.isCPTP {d : ℕ} (N : CuQuantumRenyi.Channel d) : Prop :=\n  (∀ (k : ℕ) (X : Matrix (Fin d × Fin k) (Fin d × Fin k) ℂ),\n    X.PosSemidef → (CuQuantumRenyi.amplify N k X).PosSemidef) ∧\n  ∀ A, Matrix.trace (N A) = Matrix.trace A\n\n/-- Support inclusion for self-adjoint matrices, expressed by reverse kernel inclusion. -/\ndef CuQuantumRenyi.supportLE {d : ℕ} (A B : CuQuantumRenyi.Mat d) : Prop :=\n  ∀ x : Fin d → ℂ, B *ᵥ x = 0 → A *ᵥ x = 0\n\n/-- The orthogonal projection onto the support of a self-adjoint matrix. -/\ndef CuQuantumRenyi.isSupportProjection {d : ℕ} (A P : CuQuantumRenyi.Mat d) : Prop :=\n  P.IsHermitian ∧ P * P = P ∧ ∀ x : Fin d → ℂ, P *ᵥ x = 0 ↔ A *ᵥ x = 0\n\n/-- Definition 3 on the support domain. P compresses the logarithm difference\nto the support of A, as in the functional calculus in Section IV. -/\nnoncomputable def CuQuantumRenyi.value {d : ℕ} (α : ℝ) (A B P : CuQuantumRenyi.Mat d) : ℝ :=\n  1 / (α - 1) * Real.log (Matrix.trace\n    (A * NormedSpace.exp ((α - 1) • (P * (CFC.log A - CFC.log B) * P)))).re\n\n/-- Does any order greater than one obey quantum data processing on the domain\nof Definition 3 of Meunson and Deesuwan, arXiv:2606.31205v1? -/\ndef wishpool_target_prop : Prop :=\n  ∃ α : ℝ, 1 < α ∧\n    ∀ (d : ℕ) (ρ σ : CuQuantumRenyi.Mat d) (N : CuQuantumRenyi.Channel d)\n      (P Pout : CuQuantumRenyi.Mat d),\n      CuQuantumRenyi.isDensity ρ → CuQuantumRenyi.isDensity σ →\n      CuQuantumRenyi.supportLE ρ σ → CuQuantumRenyi.isCPTP N →\n      CuQuantumRenyi.supportLE (N ρ) (N σ) →\n      CuQuantumRenyi.isSupportProjection ρ P →\n      CuQuantumRenyi.isSupportProjection (N ρ) Pout →\n      CuQuantumRenyi.value α (N ρ) (N σ) Pout ≤ CuQuantumRenyi.value α ρ σ P\n",
+    "state": "preparing",
+    "target_digest": "c8812faf2eb5389f39b0358eba38c80c13449c1156fdf5198dc260afef00e68d"
+  },
+  "target_id": "proposition"
+}
