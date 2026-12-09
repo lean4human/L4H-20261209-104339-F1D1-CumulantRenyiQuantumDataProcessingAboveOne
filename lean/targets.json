@@ -24,6 +24,30 @@
           "value": "此题检验累积量构造能否在某个大于一的阶数上给出对所有量子信道都单调不增的 Rényi 型散度。"
         }
       },
+      "review": {
+        "boundary_cases": "Trace one excludes dimension zero. Support inclusion excludes the extended-value input branch, whose comparison with positive infinity is automatic. Rank-deficient first states are included through compression, and the same output support inclusion follows from positivity.",
+        "correspondence": {
+          "conclusion": "There exists one order above one such that the functional of every admissible output pair is at most that of the corresponding input pair.",
+          "correspondence": "Choose an orthonormal basis for the common Hilbert space. Positivity, trace and support are invariant under its coordinate identification, and amplifications act on the product matrix units. The support projector is unique, and compressing the logarithm difference before taking the exponential implements the same trace as Eq. (35), since the density vanishes on the complementary block. These identifications work in both directions.",
+          "definitions": "Density means a positive semidefinite matrix of trace one. Support is the orthogonal complement of the kernel. A CPTP map is a complex-linear matrix endomorphism, positive at every finite identity amplification and preserving trace. The functional uses the compressed matrix log difference and the real log of its weighted exponential trace.",
+          "hypotheses": "The shared real order is greater than one. In any finite dimension the input matrices are density operators with first support contained in the second, and the map is CPTP. The corresponding output inclusion follows from positivity. The projectors are the orthogonal projectors onto the respective first-state supports.",
+          "reviewer": "site-review-Qa-ZHYu1ROKcYHpcQxnLRzOaFdwV0_tKKNCB_wS_2vU",
+          "scope": "The frozen existential formulation follows issue #13439 and uses the paper’s non-regularized order range above one on B(H) endomorphisms. Conjecture 15 concerns the separately regularized order-zero quantity. Section VIII.C also records the prior study’s order interval between zero and one.",
+          "source_statement": "Meunson and Deesuwan, arXiv:2606.31205v1, abstract p. 1, §I p. 2 and the unnumbered conclusion p. 21. Section III Eq. (28) gives the inequality and §IV Definition 3 Eq. (29) gives the functional."
+        },
+        "dependencies": "The source uses §II Eqs. (2), (4), (8), §III Eq. (28), §IV Definition 3 and Eqs. (33)–(35). The Lean target uses Mathlib matrix order, matrix bases and tensor products, continuous functional calculus and the matrix exponential.",
+        "domains": "Finite-dimensional complex Hilbert spaces represented by Fin d matrices, all finite ancillary dimensions, real orders above one, admissible density pairs and same-space CPTP maps.",
+        "evidence": {
+          "audit_sha256": "d3150f5bad3fef5de4af0daa1ed5b7440d64468a3489f2985ff7d87d0a4c8e58",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b18e8d53c6eb418d8390da8afc7f0138ac6ceb7fc229ab13e86decae11447e0"
+        },
+        "nonvacuity": "The identity channel on the one-dimensional density 1 works as an admissible test for each order above one. In dimension two the rank-one projection diag(1,0) paired with I/2 illustrates the allowed singular-input case.",
+        "preparer": "site-publication-2ee933ab0e165b6ce048060123c3c04d2494d3b3",
+        "reviewer": "site-review-Qa-ZHYu1ROKcYHpcQxnLRzOaFdwV0_tKKNCB_wS_2vU",
+        "source_sha256": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd",
+        "target_digest": "c8812faf2eb5389f39b0358eba38c80c13449c1156fdf5198dc260afef00e68d"
+      },
       "source": {
         "authors": [
           "Atirat Meunson",
@@ -35,7 +59,7 @@
         "revision": "2ee933ab0e165b6ce048060123c3c04d2494d3b3",
         "sha256": "60b168ca7655fe5e400618706bbca9079d4b4e3fcff206674f74cd66e7ee01cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8812faf2eb5389f39b0358eba38c80c13449c1156fdf5198dc260afef00e68d"
     }
   }
